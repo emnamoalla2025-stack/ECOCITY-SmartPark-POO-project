@@ -52,7 +52,7 @@ public class Barriere {
     }
 
     public void controlerAcces(Etudiant e) {
-       if (e != null && e.verifierAbonnement()) {
+       //if (e != null && e.verifierAbonnement()) {
             System.out.println("Acces autorise pour " + e.getNom());
             ouvrir();
         }
