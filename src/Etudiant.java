@@ -13,15 +13,16 @@ import java.util.ArrayList;
 
     //METHODES DE LA CLASSE ETUDIANT
   //CONSTRUCTEUR PARAMETREE
-  public void Etudiant(String nom , String prenom, int numetudiant, String email, String tel)  {
+  public void etudiant(String nom , String prenom, int numetudiant, String email, String tel)  {
       this.setNom(nom);
       this.setPrenom(prenom);
       this.setNumetudiant(numetudiant);
       this.setTel(tel);
       this.setEmail(email);
   }
+
   //CONSTRUCTEUR NON PARAMETREE POUR CIN
-  public void Etudiant(){
+  public void etudiant(){
       this.CIN= getCIN();
   }
 
