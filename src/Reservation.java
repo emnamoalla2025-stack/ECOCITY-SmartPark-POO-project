@@ -121,6 +121,56 @@ public class Reservation {
         place.reserver();   // on bloque la place (méthode de la classe Place)
         System.out.println("Réservation n°" + idReservation + " confirmée.");
     }
+    // METHODE ANNULER RESERVATION
+    public void annulerReservation() {
+        if (statut == StatutReservation.ANNULEE) {
+            System.out.println("Cette réservation est déjà annulée !");
+            return;
+        }
+        if (statut == StatutReservation.CONFIRMEE) {
+            place.liberer();   // la place redevient libre
+        }
+        statut = StatutReservation.ANNULEE;
+        System.out.println("Réservation n°" + idReservation + " annulée.");
+    }
+
+
+    // METHODE CHERCHER RESERVATION 
+    // Retourne la réservation confirmée de l'étudiant pour aujourd'hui, sinon null.
+    public static Reservation chercherReservation(Etudiant e) {
+        for (Reservation r : listeReservations) {
+            if (r.etudiant == e
+                    && r.statut == StatutReservation.CONFIRMEE
+                    && r.dateReservation.equals(LocalDate.now())) {
+                return r;
+            }
+        }
+        return null;
+    }
+
+
+    // TOSTRING 
+    @Override
+    public String toString() {
+        return "Réservation n°" + idReservation +
+                "\nDate : " + dateReservation +
+                "\nStatut : " + statut +
+                "\nEtudiant : " + etudiant.getNom() + " " + etudiant.getPrenom() +
+                "\nPlace : " + place;
+    }
+
+
+    // METHODE AFFICHER TOUTES LES RESERVATIONS
+    public static void afficherReservations() {
+        if (listeReservations.isEmpty()) {
+            System.out.println("Aucune réservation.");
+            return;
+        }
+        for (Reservation r : listeReservations) {
+            System.out.println(r);
+            System.out.println("----------");
+        }
+    }
     }
 
 
