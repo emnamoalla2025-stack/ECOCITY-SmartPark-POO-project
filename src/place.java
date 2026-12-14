@@ -1,7 +1,9 @@
 public class place {
+
     private int numero;
     private String etat; // Libre, Occupee, Reservee
     private String type; // Normale, Handicapé
+
     public Place(int numero, String etat, String type) {
         this.numero = numero;
         this.etat = etat;
@@ -14,7 +16,6 @@ public class place {
         return etat.equals("Libre");
     }
 
-
     public void reserver() {
         if (estDisponible()) {
             etat = "Reservee";
@@ -24,10 +25,12 @@ public class place {
         }
     }
 
+
     public void liberer() {
         etat = "Libre";
         System.out.println("Place liberee avec succes.");
     }
+
 
     public void afficherPlace() {
         System.out.println("Numero : " + numero);
