@@ -57,6 +57,13 @@ public class Parking implements Affichable {
         }
     }
 
+    public Place trouverPlaceLibre() {
+        for (Place p : places) {
+            if (p.estDisponible()) return p;
+        }
+        return null;
+    }
+
     @Override
     public String afficher() {
         return nom + " (" + localisation + ") : "
