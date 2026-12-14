@@ -4,8 +4,6 @@ public class Barriere {
     private String type;
     private boolean ouverte;
 
-    // Methodes de la classe Barriere
-
     // Constructeur parametre
     public Barriere(String type) {
         this.setType(type);
@@ -19,14 +17,12 @@ public class Barriere {
     }
 
     // Getters et Setters
-
     public String getType() {
         return type;
     }
 
     public void setType(String type) {
-        if (type.equalsIgnoreCase("ENTREE") ||
-                type.equalsIgnoreCase("SORTIE")) {
+        if (type != null && (type.equalsIgnoreCase("ENTREE") || type.equalsIgnoreCase("SORTIE"))) {
             this.type = type.toUpperCase();
         } else {
             System.out.println("Type invalide !");
@@ -47,20 +43,13 @@ public class Barriere {
         System.out.println("La barriere est fermee.");
     }
 
-    public boolean estOuverte() {
-        return ouverte;
-    }
-
     public void controlerAcces(Etudiant e) {
-       //if (e != null && e.verifierAbonnement()) {
+        if (e != null && e.verifierAbonnement()) {
             System.out.println("Acces autorise pour " + e.getNom());
             ouvrir();
-        }
-        else
-        {
+        } else {
             System.out.println("Acces refuse : abonnement invalide !");
         }
     }
 
 }
-
