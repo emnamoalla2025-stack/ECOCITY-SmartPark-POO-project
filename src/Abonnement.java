@@ -115,4 +115,8 @@ public class Abonnement {
         System.out.println("Statut   : " + statut);
         System.out.println("Valide   : " + (estValide() ? "oui" : "non"));
     }
+    @Override
+    public String toString() {
+        return "Abonnement n°" + idAbonnement + " | " + statut + " | " + dateDebut + " -> " + dateFin;
+    }
 }
