@@ -61,5 +61,6 @@ public class Barriere {
             System.out.println("Acces refuse : abonnement invalide !");
         }
     }
+
 }
 
