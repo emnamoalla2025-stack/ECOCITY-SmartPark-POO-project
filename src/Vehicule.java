@@ -85,6 +85,39 @@ public void vehicule(){
     }
 
     //METHODE MODIFIER VEHICULE
+    public void mod_vehicule(String matricule, String nouv_marque , String nouv_couleur , String nouv_type, Etudiant nouv_proprietaire){
+        for(Vehicule v : ListeVehicule){
+            if(v.getMatricule().equals(matricule)){
+                v.marque=nouv_marque;
+                v.type=nouv_type;
+                v.couleur=nouv_couleur;
+                v.proprietaire=nouv_proprietaire;
+                return ;
+            }
+        }
+        System.out.println("Vehicule introuvable !");
+    }
+
+
+    //METHODE AFFICHER VEHICULE
+    public void Aff_vehicule(Vehicule v){
+      for(Vehicule ve : ListeVehicule){
+          if(ve.getMatricule().equals(v.getMatricule())){
+              System.out.println(ve.toString());
+          }
+      }
+        System.out.println("Vehicule introuvable!");
+    }
+
+    //SUPPRIMER VEHICULE
+    public void supp_vehicule(Vehicule v){
+        for(Vehicule ve: ListeVehicule){
+            if(ve.getMatricule().equals(v.getMatricule())){
+                ListeVehicule.remove(ve);
+            }
+        }
+        System.out.println("Vehicule introuvable !");
+    }
 
 
 
