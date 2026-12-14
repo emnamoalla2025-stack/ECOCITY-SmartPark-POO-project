@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.time.LocalDate;
 
 //ATTRIBUTS DE LA CLASSE ETUDIANT
     public class Etudiant {
@@ -193,12 +194,23 @@ import java.util.ArrayList;
         }
     }
 
+//RESERVER PLACE
+public void reserverPlace(Parking parking, LocalDate date) {
+    if (!verifierAbonnement()) {
+        System.out.println("Abonnement invalide ou expire !");
+        return;
+    }
 
+    Place place = parking.trouverPlaceLibre();
+    if (place == null) {
+        System.out.println("Parking complet !");
+        return;
+    }
 
-
-
-
-
+    Reservation r = new Reservation(this, place, date);
+    r.creerReservation();
+    r.confirmerReservation();
+}
 
 
 
