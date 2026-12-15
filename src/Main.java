@@ -49,9 +49,9 @@ public class Main {
         e3.verifierAbonnement();   //  Etudiant 3 na pas dabonnement
 
         // 4 _ VEHICULES:
-        Vehicule v1 = new Vehicule("123TUN24", "Peugeot", "Rouge", "Voiture", e1);
-        Vehicule v2 = new Vehicule("98TUN34", "KIA", "Bleu", "Voiture", e2);
-        Vehicule v3 = new Vehicule("500TUN20", "Yamaha", "Noir", "Moto", e3);
+        Vehicule v1 = new Voiture("123TUN24", "Peugeot", "Rouge", e1);
+        Vehicule v2 = new VoitureElect("98TUN34", "KIA", "Bleu", e2);
+        Vehicule v3 = new Moto("500TUN20", "Yamaha", "Noir", e3);
         Vehicule.ajout_vehicule(v1);
         Vehicule.ajout_vehicule(v2);
         Vehicule.ajout_vehicule(v3);

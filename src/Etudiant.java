@@ -14,17 +14,13 @@ import java.time.LocalDate;
 
     //METHODES DE LA CLASSE ETUDIANT
     //CONSTRUCTEUR PARAMETREE
-    public Etudiant(String nom, String prenom, int numetudiant, String email, String tel) {
+    public Etudiant(String CIN, String nom, String prenom, int numetudiant, String email, String tel) {
+        this.CIN=CIN;
         this.setNom(nom);
         this.setPrenom(prenom);
         this.setNumetudiant(numetudiant);
         this.setTel(tel);
         this.setEmail(email);
-    }
-
-    //CONSTRUCTEUR NON PARAMETREE POUR CIN
-    public void etudiant() {
-        this.CIN = getCIN();
     }
 
 
@@ -180,7 +176,17 @@ import java.time.LocalDate;
 
     //VERIFIER ABONNEMENT : Verifier si l'etudiant a un abonnement ou pas
     public boolean verifierAbonnement() {
-        return getAbonnement() != null && getAbonnement().estValide();  //Si l'etudiant na pas d'abonnement ce ne passe pas a letape suivante
+        if(getAbonnement() == null){
+            System.out.println("n'a pas d'abonnement.");
+            return false;
+        }
+        if(!getAbonnement().estValide()){
+            System.out.println("a un abonnement, mais il est expiré ou suspendu .");
+            return false;
+        }
+        System.out.println("a un abonnement valide.");
+
+        return true ;
     }
 
 

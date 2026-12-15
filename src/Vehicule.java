@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 //ATTRIBUTS CLASSE VEHICULE
-public class Vehicule {
+public abstract class Vehicule implements Affichable {
 
     private String matricule;
     private String marque;
@@ -20,16 +20,18 @@ public class Vehicule {
 
 
     //CONSTRUCTEUR
-public void vehicule(String marque , String couleur , String type, Etudiant proprietaire) {
-    this.setMarque(marque);
+protected Vehicule(String matricule, String marque , String couleur , String type, Etudiant proprietaire) {
+    this.matricule= matricule;
+     this.setMarque(marque);
     this.setCouleur(couleur);
     this.setType(type);
     this.setProprietaire(proprietaire);
 }
-public void vehicule(){
-    this.matricule= getMatricule();
-}
 
+public abstract int getNombreRoues();
+public String afficher(){
+    return type + " " + marque + " (" + matricule + " ) -" + getNombreRoues() + "Roues";
+}
 
     public String getMarque() {
         return marque;
@@ -75,17 +77,19 @@ public void vehicule(){
     }
 
 //METHODE AJOUT VEHICULE
-    public void ajout_vehicule(Vehicule v){
+    public static void ajout_vehicule(Vehicule v){
         for(Vehicule ve : ListeVehicule){
             if(ve.getMatricule().equals(v.getMatricule())){
                 System.out.println("Vehicule existe deja!");
+                return;
             }
         }
         ListeVehicule.add(v);
+        System.out.println("Vehicule ajouté avec succès!");
     }
 
     //METHODE MODIFIER VEHICULE
-    public void mod_vehicule(String matricule, String nouv_marque , String nouv_couleur , String nouv_type, Etudiant nouv_proprietaire){
+    public static void mod_vehicule(String matricule, String nouv_marque , String nouv_couleur , String nouv_type, Etudiant nouv_proprietaire){
         for(Vehicule v : ListeVehicule){
             if(v.getMatricule().equals(matricule)){
                 v.marque=nouv_marque;
@@ -100,21 +104,25 @@ public void vehicule(){
 
 
     //METHODE AFFICHER VEHICULE
-    public void Aff_vehicule(Vehicule v){
+    public static void Aff_vehicule(Vehicule v){
       for(Vehicule ve : ListeVehicule){
           if(ve.getMatricule().equals(v.getMatricule())){
               System.out.println(ve.toString());
+              return;
           }
       }
         System.out.println("Vehicule introuvable!");
     }
 
     //SUPPRIMER VEHICULE
-    public void supp_vehicule(Vehicule v){
+    public static void supp_vehicule(Vehicule v){
         for(Vehicule ve: ListeVehicule){
             if(ve.getMatricule().equals(v.getMatricule())){
                 ListeVehicule.remove(ve);
+                System.out.println("Vehicule supprimée avec succès!");
+                return;
             }
+
         }
         System.out.println("Vehicule introuvable !");
     }
